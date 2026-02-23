@@ -69,3 +69,28 @@ android {
 }
 ```
 
+# git add
+
+这些自动生成的文件应该保持 `LF` 格式，不随操作系统改变。在仓库根目录创建/修改 `.gitattributes` 文件：
+
+```gitattributes
+# 自动处理行尾符
+* text=auto
+
+# Flutter 生成的文件保持 LF
+.metadata text eol=lf
+pubspec.lock text eol=lf
+linux/** text eol=lf
+macos/** text eol=lf
+windows/** text eol=lf
+**/generated_plugin_registrant.* text eol=lf
+**/generated_plugins.cmake text eol=lf
+**/GeneratedPluginRegistrant.* text eol=lf
+```
+
+然后执行：
+```bash
+# 刷新 Git 对行尾符的处理
+git add --renormalize .
+git commit -m "Normalize line endings for Flutter generated files"
+```

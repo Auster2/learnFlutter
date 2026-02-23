@@ -1,0 +1,12 @@
+# 自动处理行尾符
+* text=auto
+
+# Flutter 生成的文件保持 LF
+.metadata text eol=lf
+pubspec.lock text eol=lf
+linux/** text eol=lf
+macos/** text eol=lf
+windows/** text eol=lf
+**/generated_plugin_registrant.* text eol=lf
+**/generated_plugins.cmake text eol=lf
+**/GeneratedPluginRegistrant.* text eol=lf
